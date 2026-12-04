@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { finiteNum, formatNum } from '../../utils/numbers'
 
 const MAX_DISPLAY_ML = 3
 
@@ -11,7 +12,8 @@ export function SyringeVisual({
   concentrationMgPerMl: number
   enabled: boolean
 }) {
-  const displayVol = volumeMl ?? 0
+  const displayVol = finiteNum(volumeMl ?? 0)
+  const conc = finiteNum(concentrationMgPerMl)
   const fillPercent = enabled
     ? Math.min(100, (displayVol / MAX_DISPLAY_ML) * 100)
     : 0
@@ -46,7 +48,7 @@ export function SyringeVisual({
         ))}
         <path d="M78 28 L110 28 L118 22 L118 34 L110 28" fill="#cbd5e1" stroke="#64748b" />
         <text x="40" y="32" textAnchor="middle" fontSize="8" fill="#0f2744">
-          {enabled ? `${displayVol.toFixed(2)} mL` : '—'}
+          {enabled ? `${formatNum(displayVol, 2)} mL` : '—'}
         </text>
       </svg>
       <motion.div
@@ -60,10 +62,10 @@ export function SyringeVisual({
           <>
             <p className="font-semibold">Theoretical volume</p>
             <p className="text-lg font-bold text-orange-calc">
-              {displayVol.toFixed(4)} mL
+              {formatNum(displayVol, 4)} mL
             </p>
             <p className="mt-1">
-              @ {concentrationMgPerMl.toFixed(3)} mg/mL
+              @ {formatNum(conc, 3)} mg/mL
             </p>
           </>
         ) : (

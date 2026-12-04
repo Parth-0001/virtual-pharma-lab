@@ -1,4 +1,5 @@
 import type { Animal, DoseUnit, TreatmentGroup } from '../types/experiment'
+import { finiteNum } from '../utils/numbers'
 
 export interface DoseCalcStep {
   animalId: string
@@ -13,7 +14,8 @@ export interface DoseCalcStep {
 }
 
 export function weightToKg(weight: number, unit: 'g' | 'kg'): number {
-  return unit === 'kg' ? weight : weight / 1000
+  const w = finiteNum(weight)
+  return unit === 'kg' ? w : w / 1000
 }
 
 export function calculateAnimalDoseMg(
@@ -23,11 +25,12 @@ export function calculateAnimalDoseMg(
   weightUnit: 'g' | 'kg',
 ): number {
   const kg = weightToKg(weight, weightUnit)
+  const d = finiteNum(standardDose)
   if (doseUnit === 'µg/kg') {
-    return (standardDose * kg) / 1000
+    return (d * kg) / 1000
   }
   // mg/kg and mg/kg/day treated as mg/kg for acute dose lab
-  return standardDose * kg
+  return d * kg
 }
 
 export function buildDoseCalculation(
@@ -54,11 +57,13 @@ export function buildDoseCalculation(
     }
   }
 
-  const resultMg = calculateAnimalDoseMg(
-    group.standardDose,
-    group.doseUnit,
-    animal.weight,
-    animal.weightUnit,
+  const resultMg = finiteNum(
+    calculateAnimalDoseMg(
+      group.standardDose,
+      group.doseUnit,
+      animal.weight,
+      animal.weightUnit,
+    ),
   )
 
   const unitLabel = group.doseUnit === 'µg/kg' ? 'µg/kg' : 'mg/kg'

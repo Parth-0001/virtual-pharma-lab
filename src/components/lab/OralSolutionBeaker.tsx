@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { finiteNum, formatNum } from '../../utils/numbers'
 
 export function OralSolutionBeaker({
   volumeMl,
@@ -13,7 +14,10 @@ export function OralSolutionBeaker({
   concentration: number
   vehicleLabel: string
 }) {
-  const fill = Math.min(92, Math.max(18, (volumeMl / 100) * 70 + 22))
+  const vol = finiteNum(volumeMl)
+  const conc = finiteNum(concentration)
+  const powder = finiteNum(powderMg)
+  const fill = Math.min(92, Math.max(18, (vol / 100) * 70 + 22))
 
   return (
     <div className="flex flex-wrap items-end justify-center gap-6">
@@ -41,7 +45,7 @@ export function OralSolutionBeaker({
         </defs>
         <ellipse cx="72" cy="78" rx="8" ry="4" fill="#fcd34d" opacity="0.5" />
         <text x="60" y="72" textAnchor="middle" fontSize="8" fill="#0f2744">
-          {volumeMl} mL
+          {vol} mL
         </text>
         <text x="60" y="12" textAnchor="middle" fontSize="7" fill="#64748b">
           oral suspension
@@ -50,7 +54,7 @@ export function OralSolutionBeaker({
       <div className="text-left text-sm">
         <p>
           <span className="text-slate-500">Powder added:</span>{' '}
-          <strong>{powderMg.toFixed(1)} mg</strong>
+          <strong>{formatNum(powder, 1)} mg</strong>
         </p>
         <p>
           <span className="text-slate-500">Active in flask:</span>{' '}
@@ -58,10 +62,10 @@ export function OralSolutionBeaker({
         </p>
         <p>
           <span className="text-slate-500">+ {vehicleLabel}:</span>{' '}
-          <strong>{volumeMl} mL</strong>
+          <strong>{vol} mL</strong>
         </p>
         <p className="mt-2 text-lg font-bold text-orange-calc">
-          {concentration.toFixed(3)} mg/mL
+          {formatNum(conc, 3)} mg/mL
         </p>
         <p className="text-xs text-slate-500">active drug in solution</p>
       </div>

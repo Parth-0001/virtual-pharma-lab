@@ -5,7 +5,7 @@ import { useActiveLabSession } from '../../hooks/useActiveLabSession'
 import { useExperimentStore } from '../../store/experimentStore'
 import { OralSolutionBeaker } from '../lab/OralSolutionBeaker'
 import { Card } from '../ui/Card'
-import { CalcBlock, FieldLabel, TextInput } from '../ui/Field'
+import { CalcBlock, FieldLabel, NumericInput, TextInput } from '../ui/Field'
 import { SafetyWarning } from '../ui/SafetyBanner'
 
 export function StepPrepareSolution() {
@@ -31,7 +31,6 @@ export function StepPrepareSolution() {
     setOralSolution({
       activeDrugMg: powderRequiredActiveMg,
       powderMassAddedMg: equiv.requiredPowderMg,
-      vehicleVolumeMl: 1,
     })
   }, [
     activeGroup?.id,
@@ -83,10 +82,8 @@ export function StepPrepareSolution() {
           <div>
             <FieldLabel>Active drug in solution (mg)</FieldLabel>
             <TextInput
-              type="number"
-              min={0}
-              value={oral.activeDrugMg}
               readOnly
+              value={String(oral.activeDrugMg)}
               className="bg-slate-50"
               title="Synced from Powder equivalence — required active drug (mg)"
               onChange={() => {}}
@@ -99,14 +96,11 @@ export function StepPrepareSolution() {
           <div>
             <FieldLabel>Crushed powder mass added (mg)</FieldLabel>
             <div className="flex gap-2">
-              <TextInput
-                type="number"
+              <NumericInput
                 min={0}
                 value={oral.powderMassAddedMg}
-                onChange={(e) =>
-                  setOralSolution({
-                    powderMassAddedMg: parseFloat(e.target.value) || 0,
-                  })
+                onChange={(n) =>
+                  setOralSolution({ powderMassAddedMg: n })
                 }
               />
               <button
@@ -120,16 +114,10 @@ export function StepPrepareSolution() {
           </div>
           <div>
             <FieldLabel>Water / vehicle volume (mL)</FieldLabel>
-            <TextInput
-              type="number"
+            <NumericInput
               min={0}
-              step="any"
               value={oral.vehicleVolumeMl}
-              onChange={(e) =>
-                setOralSolution({
-                  vehicleVolumeMl: parseFloat(e.target.value) || 0,
-                })
-              }
+              onChange={(n) => setOralSolution({ vehicleVolumeMl: n })}
             />
             <p className="mt-1 text-xs text-slate-500">Default practical: 1 mL.</p>
           </div>

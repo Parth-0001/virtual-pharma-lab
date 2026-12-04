@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import type { ConcentrationUnit } from '../../types/experiment'
+import { finiteNum, formatNum } from '../../utils/numbers'
 
 export function DilutionVessel({
   volumeMl,
@@ -14,7 +15,9 @@ export function DilutionVessel({
   unit: ConcentrationUnit
   context: string
 }) {
-  const fill = Math.min(100, Math.max(15, (volumeMl / 100) * 80 + 20))
+  const vol = finiteNum(volumeMl)
+  const conc = finiteNum(displayConc)
+  const fill = Math.min(100, Math.max(15, (vol / 100) * 80 + 20))
 
   return (
     <div className="flex flex-col items-center gap-4 md:flex-row md:items-end">
@@ -42,7 +45,7 @@ export function DilutionVessel({
           </linearGradient>
         </defs>
         <text x="50" y="75" textAnchor="middle" fontSize="9" fill="#0f2744">
-          {volumeMl} mL
+          {vol} mL
         </text>
       </svg>
       <div className="text-left">
@@ -50,7 +53,7 @@ export function DilutionVessel({
         <p className="text-lg font-semibold text-navy">{drugMg} mg</p>
         <p className="mt-2 text-xs uppercase text-slate-500">Theoretical concentration</p>
         <p className="text-xl font-bold text-orange-calc">
-          {displayConc.toFixed(3)} {unit}
+          {formatNum(conc, 3)} {unit}
         </p>
         <p className="mt-2 max-w-xs text-xs text-slate-500">{context}</p>
       </div>

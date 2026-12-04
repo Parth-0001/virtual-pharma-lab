@@ -12,6 +12,8 @@ export function TextInput(props: InputHTMLAttributes<HTMLInputElement>) {
   return <input className={inputClass} {...props} />
 }
 
+export { NumericInput } from './NumericInput'
+
 export function SelectInput(props: SelectHTMLAttributes<HTMLSelectElement>) {
   return <select className={inputClass} {...props} />
 }

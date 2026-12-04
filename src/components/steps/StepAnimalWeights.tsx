@@ -4,7 +4,7 @@ import { useActiveLabSession } from '../../hooks/useActiveLabSession'
 import { useExperimentStore } from '../../store/experimentStore'
 import { RatSilhouette } from '../lab/RatSilhouette'
 import { Card } from '../ui/Card'
-import { FieldLabel, TextInput } from '../ui/Field'
+import { FieldLabel, NumericInput } from '../ui/Field'
 
 export function StepAnimalWeights() {
   const { activeGroup, activeAnimals } = useActiveLabSession()
@@ -39,15 +39,10 @@ export function StepAnimalWeights() {
                 doseMg={calc.resultMg}
               />
               <FieldLabel>Edit weight ({animal.weightUnit})</FieldLabel>
-              <TextInput
-                type="number"
+              <NumericInput
                 min={0}
                 value={animal.weight}
-                onChange={(e) =>
-                  updateAnimal(animal.id, {
-                    weight: parseFloat(e.target.value) || 0,
-                  })
-                }
+                onChange={(n) => updateAnimal(animal.id, { weight: n })}
               />
             </div>
           ))}

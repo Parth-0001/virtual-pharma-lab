@@ -4,7 +4,7 @@ import { useActiveLabSession } from '../../hooks/useActiveLabSession'
 import { useExperimentStore } from '../../store/experimentStore'
 import { PowderProportion } from '../lab/PowderProportion'
 import { Card } from '../ui/Card'
-import { CalcBlock, FieldLabel, TextInput } from '../ui/Field'
+import { CalcBlock, FieldLabel, NumericInput } from '../ui/Field'
 import { SafetyWarning } from '../ui/SafetyBanner'
 
 export function StepPowder() {
@@ -50,16 +50,10 @@ export function StepPowder() {
       <Card title={`Powder hood · ${activeGroup.drugName}`}>
         <div className="mb-4 max-w-sm">
           <FieldLabel>Required active drug (mg)</FieldLabel>
-          <TextInput
-            type="number"
+          <NumericInput
             min={0}
             value={powderRequiredActiveMg}
-            onChange={(e) =>
-              setPowderTarget(
-                activeGroup.id,
-                parseFloat(e.target.value) || 0,
-              )
-            }
+            onChange={(n) => setPowderTarget(activeGroup.id, n)}
           />
         </div>
 

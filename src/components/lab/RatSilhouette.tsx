@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { finiteNum } from '../../utils/numbers'
 
 export function RatSilhouette({
   id,
@@ -11,7 +12,9 @@ export function RatSilhouette({
   doseMg: number
   highlight?: boolean
 }) {
-  const scale = 0.85 + Math.min(weightG, 350) / 1200
+  const w = finiteNum(weightG)
+  const dose = finiteNum(doseMg)
+  const scale = 0.85 + Math.min(w, 350) / 1200
 
   return (
     <motion.div
@@ -48,9 +51,9 @@ export function RatSilhouette({
       </svg>
       <p className="mt-2 text-sm font-semibold text-navy">{id}</p>
       <p className="text-xs text-slate-600">{weightG} g</p>
-      {!Number.isNaN(doseMg) && (
+      {dose > 0 && (
         <p className="mt-1 text-xs font-medium text-orange-calc">
-          {doseMg.toFixed(2)} mg dose
+          {dose.toFixed(2)} mg dose
         </p>
       )}
     </motion.div>

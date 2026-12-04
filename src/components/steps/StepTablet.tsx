@@ -4,7 +4,7 @@ import { useActiveLabSession } from '../../hooks/useActiveLabSession'
 import { useExperimentStore } from '../../store/experimentStore'
 import { TabletLabScene } from '../lab/TabletScene'
 import { Card } from '../ui/Card'
-import { CalcBlock, FieldLabel, TextInput } from '../ui/Field'
+import { CalcBlock, FieldLabel, NumericInput } from '../ui/Field'
 import { SafetyWarning } from '../ui/SafetyBanner'
 
 export function StepTablet() {
@@ -43,40 +43,32 @@ export function StepTablet() {
         <div className="mb-4 grid gap-4 md:grid-cols-3">
           <div>
             <FieldLabel>Active strength (mg/tablet)</FieldLabel>
-            <TextInput
-              type="number"
+            <NumericInput
               min={0}
               value={strength}
-              onChange={(e) =>
-                updateGroup(activeGroup.id, {
-                  tabletStrengthMg: parseFloat(e.target.value) || 0,
-                })
+              onChange={(n) =>
+                updateGroup(activeGroup.id, { tabletStrengthMg: n })
               }
             />
           </div>
           <div>
             <FieldLabel>Number of tablets</FieldLabel>
-            <TextInput
-              type="number"
+            <NumericInput
+              integer
               min={0}
               value={count}
-              onChange={(e) =>
-                updateGroup(activeGroup.id, {
-                  tabletCount: parseInt(e.target.value, 10) || 0,
-                })
+              onChange={(n) =>
+                updateGroup(activeGroup.id, { tabletCount: n })
               }
             />
           </div>
           <div>
             <FieldLabel>Measured powder mass (mg)</FieldLabel>
-            <TextInput
-              type="number"
+            <NumericInput
               min={0}
               value={powder}
-              onChange={(e) =>
-                updateGroup(activeGroup.id, {
-                  measuredPowderMg: parseFloat(e.target.value) || 0,
-                })
+              onChange={(n) =>
+                updateGroup(activeGroup.id, { measuredPowderMg: n })
               }
             />
           </div>

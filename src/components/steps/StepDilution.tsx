@@ -5,7 +5,8 @@ import { useExperimentStore } from '../../store/experimentStore'
 import type { ConcentrationUnit } from '../../types/experiment'
 import { DilutionVessel } from '../lab/DilutionVessel'
 import { Card } from '../ui/Card'
-import { CalcBlock, FieldLabel, SelectInput, TextInput } from '../ui/Field'
+import { formatNum } from '../../utils/numbers'
+import { CalcBlock, FieldLabel, NumericInput, SelectInput } from '../ui/Field'
 import { SafetyWarning } from '../ui/SafetyBanner'
 
 const contextLabels: Record<
@@ -59,52 +60,39 @@ export function StepDilution() {
         <p className="mb-4 rounded-lg border border-sky/40 bg-sky/5 px-3 py-2 text-sm text-slate-700">
           Final concentration here is passed automatically to{' '}
           <strong>Rat Dose &amp; Volume</strong> (
-          {concentrationMgPerMl(
-            dilution.drugQuantityMg,
-            dilution.finalVolumeMl,
-          ).toFixed(4)}{' '}
+          {formatNum(
+            concentrationMgPerMl(
+              dilution.drugQuantityMg,
+              dilution.finalVolumeMl,
+            ),
+            4,
+          )}{' '}
           mg/mL live). Change drug mass or volume below to update every rat&apos;s
           theoretical volume instantly.
         </p>
         <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <div>
             <FieldLabel>Drug quantity (mg)</FieldLabel>
-            <TextInput
-              type="number"
+            <NumericInput
               min={0}
               value={dilution.drugQuantityMg}
-              onChange={(e) =>
-                setDilution({
-                  drugQuantityMg: parseFloat(e.target.value) || 0,
-                })
-              }
+              onChange={(n) => setDilution({ drugQuantityMg: n })}
             />
           </div>
           <div>
             <FieldLabel>Initial volume (mL) — reference</FieldLabel>
-            <TextInput
-              type="number"
+            <NumericInput
               min={0}
               value={dilution.initialVolumeMl}
-              onChange={(e) =>
-                setDilution({
-                  initialVolumeMl: parseFloat(e.target.value) || 0,
-                })
-              }
+              onChange={(n) => setDilution({ initialVolumeMl: n })}
             />
           </div>
           <div>
             <FieldLabel>Final solution volume (mL)</FieldLabel>
-            <TextInput
-              type="number"
+            <NumericInput
               min={0}
-              step="any"
               value={dilution.finalVolumeMl}
-              onChange={(e) =>
-                setDilution({
-                  finalVolumeMl: parseFloat(e.target.value) || 0,
-                })
-              }
+              onChange={(n) => setDilution({ finalVolumeMl: n })}
             />
           </div>
           <div>

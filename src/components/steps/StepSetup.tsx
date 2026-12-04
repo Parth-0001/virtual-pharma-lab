@@ -4,7 +4,7 @@ import { useExperimentStore } from '../../store/experimentStore'
 import type { Animal, RouteOfAdmin } from '../../types/experiment'
 import { DrugSelector } from '../lab/DrugSelector'
 import { Card } from '../ui/Card'
-import { FieldLabel, SelectInput, TextInput } from '../ui/Field'
+import { FieldLabel, NumericInput, SelectInput, TextInput } from '../ui/Field'
 
 export function StepSetup() {
   const { allGroups, activeGroup, activeGroupId, activeAnimals, sessionReady } =
@@ -76,15 +76,11 @@ export function StepSetup() {
                 <>
                   <div>
                     <FieldLabel>Standard dose</FieldLabel>
-                    <TextInput
-                      type="number"
+                    <NumericInput
                       min={0}
-                      step="any"
                       value={activeGroup.standardDose}
-                      onChange={(e) =>
-                        updateGroup(activeGroup.id, {
-                          standardDose: parseFloat(e.target.value) || 0,
-                        })
+                      onChange={(n) =>
+                        updateGroup(activeGroup.id, { standardDose: n })
                       }
                     />
                   </div>
@@ -193,13 +189,10 @@ function AnimalRow({
       </div>
       <div>
         <FieldLabel>Weight</FieldLabel>
-        <TextInput
-          type="number"
+        <NumericInput
           min={0}
           value={animal.weight}
-          onChange={(e) =>
-            onChange({ weight: parseFloat(e.target.value) || 0 })
-          }
+          onChange={(n) => onChange({ weight: n })}
         />
       </div>
       <div>
