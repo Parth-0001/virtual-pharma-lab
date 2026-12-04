@@ -50,7 +50,7 @@ export function RatSilhouette({
         <ellipse cx="100" cy="24" rx="8" ry="3" fill="currentColor" opacity="0.7" />
       </svg>
       <p className="mt-2 text-sm font-semibold text-navy">{id}</p>
-      <p className="text-xs text-slate-600">{weightG} g</p>
+      <p className="text-xs text-slate-600">{w} g</p>
       {dose > 0 && (
         <p className="mt-1 text-xs font-medium text-orange-calc">
           {dose.toFixed(2)} mg dose
